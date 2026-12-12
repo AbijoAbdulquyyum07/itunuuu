@@ -1,412 +1,510 @@
 <!DOCTYPE html>
-      <html lang="en">
-      <head>
-      <meta charset="UTF-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1">
-      <title>WaveIT</title>
-      <style>
-        /* Reset: removes the browser's default spacing */
-        * {
-          margin: 0;
-          padding: 0;
-          box-sizing: border-box;
-        }
-      
-        body {
-          font-family: Arial, sans-serif;
-          background-color: #f7f9fd;
-          color: #444444;
-          line-height: 1.6;
-        }
-      
-        /* Keeps content in the middle of the screen */
-        .container {
-          max-width: 1000px;   /* never wider than 1000px */
-          width: 90%;          /* but on small screens use 90% of the screen */
-          margin: 0 auto;
-        }
-      
-        h1, h2, h3 {
-          color: #1b2a4e;
-        }
-      
-        /* Green button */
-        .button {
-          display: inline-block;
-          background-color: #22b573;
-          color: white;
-          padding: 10px 24px;
-          border-radius: 30px;
-          text-decoration: none;
-        }
-      
-        /* ---------- NAVBAR ---------- */
-        .navbar {
-          display: flex;               /* puts children side by side */
-          justify-content: space-between;  /* logo left, links right */
-          align-items: center;         /* centers them vertically */
-          padding: 20px 0;
-        }
-      
-        .logo {
-          font-size: 28px;
-          font-weight: bold;
-          color: #1b2a4e;
-        }
-      
-        .nav-links {
-          display: flex;
-          gap: 25px;
-          align-items: center;
-          list-style: none;
-        }
-      
-        .nav-links a {
-          text-decoration: none;
-          color: #1b2a4e;
-        }
-      
-        /* ---------- HERO ---------- */
-        .hero {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          padding: 60px 0;
-        }
-      
-        .hero-text {
-          width: 450px;
-        }
-      
-        .hero-text h1 {
-          font-size: 48px;
-          margin-bottom: 15px;
-        }
-      
-        .hero-text p {
-          margin-bottom: 20px;
-        }
-      
-        /* A circle = equal width and height + 50% border radius */
-        .hero-image {
-          width: 350px;
-          height: 350px;
-          border-radius: 50%;
-          background-color: #1b2a4e;
-        }
-      
-        /* ---------- TRUSTED BY ---------- */
-        .trusted {
-          text-align: center;
-          padding: 40px 0;
-        }
-      
-        .trusted h3 {
-          margin-bottom: 20px;
-        }
-      
-        .logos {
-          display: flex;
-          justify-content: space-between;
-          color: #777777;
-          font-weight: bold;
-        }
-      
-        /* ---------- FEATURES ---------- */
-        .features {
-          padding: 50px 0;
-        }
-      
-        .features p {
-          margin: 15px 0 25px 0;
-        }
-      
-        .cards {
-          display: flex;
-          gap: 20px;
-        }
-      
-        .card {
-          width: 320px;
-          background-color: white;
-          padding: 25px;
-          border-radius: 12px;
-        }
-      
-        /* ---------- CYBERSECURITY ---------- */
-        .security {
-          display: flex;
-          align-items: center;
-          gap: 50px;
-          padding: 50px 0;
-        }
-      
-        .security-image {
-          width: 450px;
-          height: 400px;
-          border-radius: 40px;
-          background-color: #7aa7f5;
-        }
-      
-        .security-text {
-          width: 500px;
-        }
-      
-        .security-text p {
-          margin: 15px 0;
-        }
-      
-        .blue-button {
-          display: inline-block;
-          background-color: #1677ff;
-          color: white;
-          padding: 10px 24px;
-          border-radius: 30px;
-          text-decoration: none;
-        }
-      
-        /* ---------- DARK BOX ---------- */
-        .dark-box {
-          background-color: #1b2a4e;
-          text-align: center;
-          padding: 40px;
-          border-radius: 12px;
-          margin: 40px 0;
-        }
-      
-        .dark-box h2 {
-          color: white;
-          margin-bottom: 15px;
-        }
-      
-        /* ---------- TESTIMONIALS ---------- */
-        .stories {
-          padding: 40px 0;
-        }
-      
-        .stories .cards {
-          margin-top: 20px;
-        }
-      
-        /* ---------- FOOTER ---------- */
-        .footer {
-          background-color: white;
-          padding: 40px 0;
-        }
-      
-        .footer-columns {
-          display: flex;
-          justify-content: space-between;
-        }
-      
-        .footer h4 {
-          color: #1b2a4e;
-          margin-bottom: 10px;
-        }
-      
-        .footer ul {
-          list-style: none;
-        }
-      
-        .copyright {
-          margin-top: 30px;
-          font-size: 13px;
-        }
-      
-        /* ---------- PHONE SIZE ---------- */
-        /* Everything inside here only applies when the screen is 600px wide or less */
-        @media (max-width: 600px) {
-      
-          /* Stack things on top of each other instead of side by side */
-          .navbar,
-          .hero,
-          .cards,
-          .security,
-          .footer-columns {
-            flex-direction: column;
-            gap: 20px;
-          }
-      
-          /* Hide the menu links, keep just the logo (a menu button comes later) */
-          .nav-links {
-            display: none;
-          }
-      
-          /* Fixed widths would overflow a phone, so let them fill the space */
-          .hero-text,
-          .card,
-          .security-text {
-            width: 100%;
-          }
-      
-          .hero-text h1 {
-            font-size: 32px;
-          }
-      
-          .hero-image {
-            width: 250px;
-            height: 250px;
-          }
-      
-          .security-image {
-            width: 100%;
-            height: 250px;
-          }
-      
-          /* Logos wrap onto multiple lines */
-          .logos {
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 15px;
-          }
-        }
-      
-        /* ---------- LAPTOP SIZE ---------- */
-        /* Only applies when the screen is 1024px wide or more */
-        @media (min-width: 1024px) {
-      
-          /* Use the extra space: a wider container */
-          .container {
-            max-width: 1200px;
-          }
-      
-          .hero-text {
-            width: 520px;
-          }
-      
-          .hero-text h1 {
-            font-size: 56px;
-          }
-      
-          .hero-image {
-            width: 420px;
-            height: 420px;
-          }
-      
-          /* 3 cards + 2 gaps of 20px must fit in 1200px */
-          .card {
-            width: 380px;
-          }
-      
-          .security-image {
-            width: 520px;
-            height: 450px;
-          }
-      
-          .security-text {
-            width: 600px;
-          }
-        }
-      </style>
-      </head>
-      <body>
-      
-        <div class="container">
-      
-          <!-- Navbar -->
-          <div class="navbar">
-            <div class="logo">WaveIT</div>
-            <ul class="nav-links">
-              <li><a href="#">Audit</a></li>
-              <li><a href="#">Manage</a></li>
-              <li><a href="#">Secure</a></li>
-              <li><a href="#">Resources</a></li>
-              <li><a href="#">About</a></li>
-              <li><a class="button" href="#">Book a Demo</a></li>
-            </ul>
-          </div>
-      
-          <!-- Hero -->
-          <div class="hero">
-            <div class="hero-text">
-              <h1>Maximize Your IT Investment</h1>
-              <p>We help you audit, manage, secure and automate your entire business.</p>
-              <a class="button" href="#">Book a Demo</a>
-            </div>
-            <div class="hero-image"></div>
-          </div>
-      
-          <!-- Trusted by -->
-          <div class="trusted">
-            <h3>Trusted by over 150,000 companies including</h3>
-            <div class="logos">
-              <span>Bloomberg</span>
-              <span>Stanford</span>
-              <span>Microsoft</span>
-              <span>Google</span>
-              <span>Amazon</span>
-              <span>Allegro</span>
-            </div>
-          </div>
-      
-          <!-- Features -->
-          <div class="features">
-            <h2>Premium Network Management</h2>
-            <p>The whole is greater than the sum of the parts. Our software is designed to scale with your business.</p>
-            <div class="cards">
-              <div class="card">Monitor every device and see problems early.</div>
-              <div class="card">Automate routine tasks so your team can focus.</div>
-              <div class="card">Share reports with your team.</div>
-            </div>
-          </div>
-      
-          <!-- Cybersecurity -->
-          <div class="security">
-            <div class="security-image"></div>
-            <div class="security-text">
-              <h2>Cybersecurity Platform</h2>
-              <p>Protect your business from cyber attacks. Schedule a demo with our friendly experts.</p>
-              <a class="blue-button" href="#">Schedule a demo</a>
-            </div>
-          </div>
-      
-          <!-- Dark call-to-action box -->
-          <div class="dark-box">
-            <h2>Need Help Making a Decision?</h2>
-            <a class="button" href="#">Book a Demo</a>
-          </div>
-      
-          <!-- Testimonials -->
-          <div class="stories">
-            <h2>Real Stories from Real Customers</h2>
-            <div class="cards">
-              <div class="card">
-                <p>"Setup took one afternoon and it just works."</p>
-                <h3>Floyd Miles</h3>
-              </div>
-              <div class="card">
-                <p>"It saved us hours every week."</p>
-                <h3>Jane Coope</h3>
-              </div>
-            </div>
-          </div>
-      
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neon Snake Game</title>
+<style>
+* { box-sizing: border-box; }
+
+:root {
+    --bg: #080b16;
+    --panel: #11182b;
+    --panel-light: #18233b;
+    --neon: #00ffae;
+    --text: #f4f7ff;
+    --muted: #8d9bb8;
+    --border: rgba(0, 255, 174, 0.22);
+}
+
+html, body { width: 100%; min-height: 100%; margin: 0; }
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at top, rgba(0, 255, 174, 0.08), transparent 38%),
+        var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.game-container {
+    width: min(100%, 620px);
+    height: calc(100vh - 24px);
+    height: calc(100dvh - 24px);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: rgba(17, 24, 43, 0.88);
+    box-shadow: 0 0 35px rgba(0, 255, 174, 0.07);
+}
+
+.game-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px;
+    flex: 0 0 auto;
+}
+
+.score-card {
+    min-width: 76px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--panel-light);
+}
+
+.score-label { color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: 1.5px; }
+
+#score, #high-score {
+    color: var(--neon);
+    font-size: 20px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.game-title { color: var(--text); font-size: 28px; font-weight: 900; letter-spacing: 3px; }
+.game-title span { color: var(--neon); }
+
+.board-section {
+    width: min(100%, calc(100dvh - 500px));
+    max-width: 550px;
+    aspect-ratio: 1 / 1;
+    align-self: center;
+    flex: 0 1 auto;
+    min-height: 0;
+    overflow: hidden;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    background: #080f1d;
+    box-shadow: 0 0 22px rgba(0, 255, 174, 0.08);
+}
+
+#game-board {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: #080f1d;
+    touch-action: none;
+}
+
+.game-footer {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex: 0 0 auto;
+}
+
+#message { min-height: 16px; margin: 0; color: var(--muted); font-size: 13px; text-align: center; }
+
+.game-buttons { display: flex; align-items: center; justify-content: center; gap: 10px; }
+
+.game-buttons button {
+    min-width: 105px;
+    padding: 10px 18px;
+    border: 1px solid var(--neon);
+    border-radius: 9px;
+    background: var(--neon);
+    color: #06130f;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+#pause-button { background: transparent; color: var(--neon); }
+.game-buttons button:active { transform: scale(0.97); }
+
+.settings {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding-bottom: 2px;
+    color: var(--muted);
+    font-size: 12px;
+    flex: 0 0 auto;
+}
+
+#difficulty {
+    padding: 6px 9px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    outline: none;
+    background: var(--panel-light);
+    color: var(--text);
+    font: inherit;
+}
+
+/* Smaller phone screens */
+@media (max-width: 480px) {
+    body { padding: 6px; }
+    .game-container {
+        width: 100%;
+        height: calc(100vh - 12px);
+        height: calc(100dvh - 12px);
+        gap: 8px;
+        padding: 8px;
+        border-radius: 14px;
+    }
+    .game-header { padding: 4px; }
+    .score-card { min-width: 65px; padding: 6px 9px; }
+    .game-title { font-size: 24px; }
+    .board-section { width: min(100%, calc(100dvh - 215px)); }
+}
+
+/* Short phone screens */
+@media (max-height: 650px) {
+    body { padding: 5px; }
+    .game-container {
+        height: calc(100vh - 10px);
+        height: calc(100dvh - 10px);
+        gap: 4px;
+        padding: 5px;
+    }
+    .game-header { padding: 2px 5px; }
+    .score-card { padding: 4px 8px; gap: 2px; }
+    .game-title { font-size: 18px; }
+    #score, #high-score { font-size: 16px; }
+    .board-section { width: min(100%, calc(100dvh - 170px)); }
+    .game-footer { gap: 4px; }
+    #message { font-size: 10px; }
+    .game-buttons button { min-width: 85px; padding: 6px 12px; }
+    .settings { font-size: 10px; }
+    #difficulty { padding: 4px 7px; }
+}
+</style>
+</head>
+<body>
+<main class="game-container">
+    <header class="game-header">
+        <div class="score-card">
+            <span class="score-label">SCORE</span>
+            <span id="score">0</span>
         </div>
-      
-        <!-- Footer (outside the container so the white background is full width) -->
-        <div class="footer">
-          <div class="container">
-            <div class="footer-columns">
-              <div>
-                <div class="logo">WaveIT</div>
-                <p>Secure, reliable networks.</p>
-              </div>
-              <div>
-                <h4>Products</h4>
-                <ul><li>Audit</li><li>Manage</li><li>Secure</li></ul>
-              </div>
-              <div>
-                <h4>Resources</h4>
-                <ul><li>Blog</li><li>Webinars</li><li>Prices</li></ul>
-              </div>
-              <div>
-                <h4>Reach us</h4>
-                <ul><li>hello@example.com</li><li>+1 555 0100</li></ul>
-              </div>
-            </div>
-            <p class="copyright">©️ 2026 WaveIT. All rights reserved.</p>
-          </div>
+        <div class="game-title">SNAKE<span>.</span></div>
+        <div class="score-card">
+            <span class="score-label">BEST</span>
+            <span id="high-score">0</span>
         </div>
-      
-      </body>
-      </html>
+    </header>
+
+    <section class="board-section">
+        <canvas id="game-board"></canvas>
+    </section>
+
+    <div class="game-footer">
+        <p id="message">Press PLAY to start</p>
+        <div class="game-buttons">
+            <button id="start-button">▶ PLAY</button>
+            <button id="pause-button">Ⅱ PAUSE</button>
+        </div>
+    </div>
+
+    <div class="settings">
+        <label for="difficulty">Difficulty:</label>
+        <select id="difficulty">
+            <option value="160">Easy</option>
+            <option value="110" selected>Medium</option>
+            <option value="70">Hard</option>
+        </select>
+    </div>
+</main>
+
+<script>
+const canvas = document.getElementById("game-board");
+const ctx = canvas.getContext("2d");
+const scoreDisplay = document.getElementById("score");
+const highScoreDisplay = document.getElementById("high-score");
+const message = document.getElementById("message");
+const startButton = document.getElementById("start-button");
+const pauseButton = document.getElementById("pause-button");
+const difficulty = document.getElementById("difficulty");
+const boardSection = document.querySelector(".board-section");
+
+// Game settings
+const TILE_SIZE = 15;
+let columns = 20;
+let rows = 20;
+let snake = [];
+let food = {};
+let dx = 1;
+let dy = 0;
+let score = 0;
+let highScore = Number(localStorage.getItem("snakeHighScore")) || 0;
+let gameLoop = null;
+let running = false;
+let paused = false;
+
+highScoreDisplay.textContent = highScore;
+
+// ===== RESPONSIVE BOARD =====
+function resizeBoard() {
+    const width = boardSection.clientWidth;
+    const height = boardSection.clientHeight;
+    if (width <= 0 || height <= 0) return;
+
+    const pixelRatio = window.devicePixelRatio || 1;
+    const availableSize = Math.floor(Math.min(width, height));
+    const tileCount = Math.max(5, Math.floor(availableSize / TILE_SIZE));
+
+    columns = tileCount;
+    rows = tileCount;
+    const boardSize = tileCount * TILE_SIZE;
+
+    canvas.width = Math.round(boardSize * pixelRatio);
+    canvas.height = Math.round(boardSize * pixelRatio);
+    canvas.style.width = `${boardSize}px`;
+    canvas.style.height = `${boardSize}px`;
+    ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+
+    // Keep the snake and food inside the resized board
+    if (snake.length > 0) {
+        snake = snake.map(part => ({
+            x: Math.min(part.x, columns - 1),
+            y: Math.min(part.y, rows - 1)
+        }));
+
+        // FIXED: also move food that is now off the board
+        if (
+            food.x >= columns ||
+            food.y >= rows ||
+            snake.some(part => part.x === food.x && part.y === food.y)
+        ) {
+            placeFood();
+        }
+        drawGame();
+    }
+}
+
+// ===== RESET =====
+function resetGame() {
+    const centerX = Math.floor(columns / 2);
+    const centerY = Math.floor(rows / 2);
+
+    snake = [
+        { x: centerX, y: centerY },
+        { x: centerX - 1, y: centerY },
+        { x: centerX - 2, y: centerY }
+    ];
+    dx = 1;
+    dy = 0;
+    score = 0;
+    scoreDisplay.textContent = score;
+
+    placeFood();
+    drawGame();
+}
+
+// ===== FOOD =====
+function placeFood() {
+    const emptyTiles = [];
+
+    for (let y = 0; y < rows; y++) {
+        for (let x = 0; x < columns; x++) {
+            const occupied = snake.some(part => part.x === x && part.y === y);
+            if (!occupied) emptyTiles.push({ x, y });
+        }
+    }
+
+    if (emptyTiles.length === 0) {
+        endGame(true);
+        return;
+    }
+    food = emptyTiles[Math.floor(Math.random() * emptyTiles.length)];
+}
+
+// ===== DRAW =====
+function drawGame() {
+    ctx.fillStyle = "#080d19";
+    ctx.fillRect(0, 0, columns * TILE_SIZE, rows * TILE_SIZE);
+
+    ctx.fillStyle = "#ff477e";
+    ctx.shadowColor = "#ff477e";
+    ctx.shadowBlur = 10;
+    ctx.fillRect(food.x * TILE_SIZE + 2, food.y * TILE_SIZE + 2, TILE_SIZE - 4, TILE_SIZE - 4);
+
+    snake.forEach((part, index) => {
+        ctx.fillStyle = index === 0 ? "#ffffff" : "#00ffae";
+        ctx.shadowColor = "#00ffae";
+        ctx.shadowBlur = index === 0 ? 12 : 6;
+        ctx.fillRect(part.x * TILE_SIZE + 1, part.y * TILE_SIZE + 1, TILE_SIZE - 2, TILE_SIZE - 2);
+    });
+
+    ctx.shadowBlur = 0;
+}
+
+// ===== MOVE & COLLISIONS =====
+function updateGame() {
+    const head = { x: snake[0].x + dx, y: snake[0].y + dy };
+    const ateFood = head.x === food.x && head.y === food.y;
+    const hitWall = head.x < 0 || head.x >= columns || head.y < 0 || head.y >= rows;
+
+    // The tail moves away if the snake isn't eating
+    const bodyToCheck = ateFood ? snake : snake.slice(0, -1);
+    const hitSelf = bodyToCheck.some(part => part.x === head.x && part.y === head.y);
+
+    if (hitWall || hitSelf) {
+        endGame();
+        return;
+    }
+
+    snake.unshift(head);
+
+    if (ateFood) {
+        score += 10;
+        scoreDisplay.textContent = score;
+
+        if (score > highScore) {
+            highScore = score;
+            highScoreDisplay.textContent = highScore;
+            localStorage.setItem("snakeHighScore", highScore);
+        }
+        placeFood();
+        if (!running) return;
+    } else {
+        snake.pop();
+    }
+    drawGame();
+}
+
+// ===== START / END / PAUSE =====
+function startGame() {
+    clearInterval(gameLoop);
+    resizeBoard();
+    resetGame();
+
+    running = true;
+    paused = false;
+    startButton.textContent = "↻ RESTART";
+    pauseButton.textContent = "Ⅱ PAUSE";
+    message.textContent = "Eat the pink food!";
+    gameLoop = setInterval(updateGame, Number(difficulty.value));
+}
+
+function endGame(won = false) {
+    clearInterval(gameLoop);
+    gameLoop = null;
+    running = false;
+    paused = false;
+
+    message.textContent = won ? `YOU WIN! Score: ${score}` : `GAME OVER! Score: ${score}`;
+    startButton.textContent = "▶ PLAY AGAIN";
+    pauseButton.textContent = "Ⅱ PAUSE";
+}
+
+function togglePause() {
+    if (!running) return;
+
+    paused = !paused;
+
+    if (paused) {
+        clearInterval(gameLoop);
+        message.textContent = "GAME PAUSED";
+        pauseButton.textContent = "▶ RESUME";
+    } else {
+        message.textContent = "Keep going!";
+        pauseButton.textContent = "Ⅱ PAUSE";
+        gameLoop = setInterval(updateGame, Number(difficulty.value));
+    }
+}
+
+// ===== DIRECTION =====
+function changeDirection(direction) {
+    if (!running || paused) return;
+
+    if (direction === "up" && dy !== 1) {
+        dx = 0; dy = -1;
+    } else if (direction === "down" && dy !== -1) {
+        dx = 0; dy = 1;
+    } else if (direction === "left" && dx !== 1) {
+        dx = -1; dy = 0;
+    } else if (direction === "right" && dx !== -1) {
+        dx = 1; dy = 0;
+    }
+}
+
+// ===== KEYBOARD =====
+document.addEventListener("keydown", event => {
+    const key = event.key.toLowerCase();
+
+    if (key.startsWith("arrow")) event.preventDefault();
+
+    if (key === "p" || key === "escape") {
+        togglePause();
+        return;
+    }
+
+    if (key === "arrowup" || key === "w") changeDirection("up");
+    else if (key === "arrowdown" || key === "s") changeDirection("down");
+    else if (key === "arrowleft" || key === "a") changeDirection("left");
+    else if (key === "arrowright" || key === "d") changeDirection("right");
+});
+
+// ===== SWIPE =====
+let touchStartX = 0;
+let touchStartY = 0;
+
+canvas.addEventListener("touchstart", event => {
+    touchStartX = event.changedTouches[0].clientX;
+    touchStartY = event.changedTouches[0].clientY;
+}, { passive: true });
+
+canvas.addEventListener("touchend", event => {
+    const differenceX = event.changedTouches[0].clientX - touchStartX;
+    const differenceY = event.changedTouches[0].clientY - touchStartY;
+
+    // Ignore taps
+    if (Math.abs(differenceX) < 15 && Math.abs(differenceY) < 15) return;
+
+    if (Math.abs(differenceX) > Math.abs(differenceY)) {
+        changeDirection(differenceX > 0 ? "right" : "left");
+    } else {
+        changeDirection(differenceY > 0 ? "down" : "up");
+    }
+}, { passive: true });
+
+// ===== BUTTONS & DIFFICULTY =====
+startButton.addEventListener("click", startGame);
+pauseButton.addEventListener("click", togglePause);
+
+difficulty.addEventListener("change", () => {
+    if (running && !paused) {
+        clearInterval(gameLoop);
+        gameLoop = setInterval(updateGame, Number(difficulty.value));
+    }
+});
+
+// ===== RESIZING =====
+if ("ResizeObserver" in window) {
+    new ResizeObserver(resizeBoard).observe(boardSection);
+}
+window.addEventListener("resize", resizeBoard);
+
+// ===== INITIAL SCREEN =====
+resizeBoard();
+resetGame();
+</script>
+</body>
+</html>
